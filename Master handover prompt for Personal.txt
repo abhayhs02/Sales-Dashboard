@@ -1,0 +1,134 @@
+Master handover prompt for Personal-Laptop Copilot
+Plain Text
+I am continuing an Agentic Coding / Harness Engineering project that I have already designed with another Copilot session.
+ 
+IMPORTANT:
+Do not restart the architecture discussion from scratch.
+Do not immediately create random agents, prompts, MCP servers, CI/CD workflows, or application code.
+ 
+Read this entire context first and treat the architectural decisions marked LOCKED below as our current V1 baseline. I may change them later, but don't redesign them unless we discover a concrete technical reason.
+ 
+============================================================
+1. THE OVERALL VISION
+============================================================
+ 
+I want to build an industry-grade agentic software engineering environment using Claude Code / Claude Pro, Antigravity, GitHub, agent definitions, deterministic tooling, hooks, skills, and eventually MCP where useful.
+ 
+The long-term idea is much larger than a simple coding-agent setup.
+ 
+Conceptually, I want something resembling a miniature technology company where specialized AI teams can eventually exist, for example:
+ 
+Software Engineering
+- Frontend
+- Backend
+- API / Contract Engineering
+- Infrastructure
+- DevOps
+- Testing
+ 
+Analytics
+- Data Engineering
+- Analytics Engineering
+- ML
+- AI Engineering
+ 
+Visualization
+- Power BI
+- MicroStrategy
+- potentially other BI technologies
+ 
+Automation / Power Platform
+- Power Apps
+- Power Automate
+- Copilot Studio
+- integrations
+ 
+There may eventually also be independent review, testing, architecture, security and governance functions.
+ 
+HOWEVER:
+ 
+We are NOT building that complete virtual company now.
+ 
+The four repositories below are the initial V1 setup that lets us experiment with the architecture quickly.
+ 
+Future projects may be completely different from these technologies, so do not hardcode the overall platform around Web + Power BI + Power Apps + Power Automate.
+ 
+The harness must remain extensible.
+ 
+============================================================
+2. CORE ARCHITECTURAL PRINCIPLE
+============================================================
+ 
+A PROJECT IS NOT THE SAME THING AS A REPOSITORY.
+ 
+A project is a workspace.
+ 
+A project may contain one or many independent Git repositories.
+ 
+Example:
+ 
+Inventory-Management-Project/
+ 
+inventory-powerapps/
+inventory-powerautomate/
+inventory-powerbi/
+inventory-api/
+ 
+Each child directory above could be a completely independent Git repository.
+ 
+The parent:
+ 
+Inventory-Management-Project/
+ 
+is simply the PROJECT WORKSPACE.
+ 
+It does NOT need to be a Git repository.
+ 
+This distinction is very important.
+ 
+============================================================
+3. LOCKED V1 RULE: ONE PRIMARY ORCHESTRATOR PER REPOSITORY
+============================================================
+ 
+Each autonomous repository owns one primary repo-level orchestrator.
+ 
+Examples:
+ 
+inventory-powerapps
+-> Power Apps Orchestrator
+ 
+inventory-powerautomate
+-> Power Automate Orchestrator
+ 
+inventory-powerbi
+-> BI Orchestrator
+ 
+inventory-api
+-> Web/Software Orchestrator
+ 
+There should NOT normally be multiple primary orchestrators competing for control of the same Git repository.
+ 
+The repo's orchestrator is the user's main entry point for work within that repository.
+ 
+The orchestrator should be THIN.
+ 
+What Copilot should do next
+If the handover works correctly, your personal-laptop Copilot should not start writing all eight agents.
+The immediate checkpoint should be roughly:
+Shell
+cd <your-personal-path>/template-web-app
+ 
+git status
+git remote -v
+git branch --show-current
+claude --version
+find .claude -maxdepth 3 -type f
+Then we inspect the existing:
+Plain Text
+CLAUDE.md
+.claude/agents/orchestrator.md
+and confirm what your installed Claude Code version actually supports before adding frontmatter, model/tool restrictions, hooks, or permissions.
+That matters because your existing design assumes the repo orchestrator acts as the main entry point and delegates to specialist agents, while the web roster gives us distinct architecture, contract, implementation, testing, review, and documentation responsibilities.
+The other three templates remain untouched for now. Their specialized Power BI, Power Apps, and Power Automate roles are already defined conceptually, so once the Web harness proves the governance pattern, we can transfer the common pieces without forcing Web-specific behavior onto them.
+Likewise, leave cross-repo MCP/shared-skill configuration alone for now. The design supports sibling repositories and future cross-repo interaction, but that belongs after the single-repository harness is proven.
+So the exact next milestone is very small but important: template-web-app → environment verification → inspect existing CLAUDE.md → build the repository constitution → build the orchestrator.
